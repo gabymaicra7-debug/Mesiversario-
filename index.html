@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6e6, #ffd6e0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 320px;
+      animation: aparecer 1s ease;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      animation: fadeIn 2s ease;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      min-height: 60px;
+      animation: fadeIn 1s ease;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 15px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      animation: latido 1.5s infinite;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Animaciones */
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* Corazones */
+    .corazon {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: flotar 3s linear forwards;
+    }
+
+    @keyframes flotar {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-200px);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Para mi amor ❤️</h1>
+  <p id="mensaje">Presiona el botón para ver tu mensaje de hoy 💌</p>
+  <button onclick="mostrarMensaje()">Ver mensaje</button>
+</div>
+
+<script>
+  const mensajes = [
+    "Día 1: Gracias por llegar a mi vida, no sabía cuánto te necesitaba hasta que apareciste 💕",
+    "Día 2: Estar contigo se siente como estar en casa, incluso en los días más raros",
+    "Día 3: Me encanta cómo haces que todo sea más bonito sin darte cuenta",
+    "Día 4: Eres mi persona favorita en este mundo, sin duda ❤️",
+    "Día 5: Contigo aprendí que el amor puede ser tranquilo y fuerte al mismo tiempo",
+    "Día 6: Gracias por amarme incluso cuando soy difícil de querer 🫶",
+    "Día 7: Cada día contigo es algo que no cambiaría por nada",
+    "Día 8: Me haces sonreír de formas que nadie más puede",
+    "Día 9: Amo cada pequeño momento que paso contigo",
+    "Día 10: No eres perfecto, pero eres perfecto para mí 💖",
+    "Día 11: Me gusta todo de ti, hasta lo que tú no notas",
+    "Día 12: Si volviera a elegir, te elegiría otra vez",
+    "Día 13: Eres de las mejores cosas que me han pasado",
+    "Día 14: A tu lado todo se siente más fácil",
+    "Día 15: Me haces sentir querida de una forma muy bonita 💕",
+    "Día 16: Gracias por tu paciencia, por tu cariño y por quedarte",
+    "Día 17: No importa el día, si estás tú, ya es bueno",
+    "Día 18: Me encanta ser parte de tu vida",
+    "Día 19: A veces no sé cómo explicarlo, pero te amo muchísimo ❤️",
+    "Día 20: Eres mi lugar seguro en este mundo",
+    "Día 21: Me haces sentir cosas que nunca había sentido",
+    "Día 22: No necesito nada más cuando estoy contigo",
+    "Día 23: Gracias por cada detalle, por pequeño que sea",
+    "Día 24: Me haces feliz de una forma muy real",
+    "Día 25: Eres mi pensamiento favorito del día 💭",
+    "Día 26: Me encanta lo que somos juntos",
+    "Día 27: Contigo todo tiene más sentido",
+    "Día 28: Eres alguien que no quiero perder nunca",
+    "Día 29: Gracias por existir y por cruzarte en mi camino",
+    "Día 30: Te amo más de lo que puedo poner en palabras 💖",
+    "Día 31: Si pudiera volver a empezar, te elegiría una y mil veces más 💕",
+    "Día 32: Este mes es solo un pedacito de todo lo que quiero contigo… te amo ❤️"
+  ];
+
+  const fechaInicio = new Date("2026-05-07");
+
+  function calcularDia() {
+    const hoy = new Date();
+    return Math.floor((hoy - fechaInicio) / (1000 * 60 * 60 * 24));
+  }
+
+  function crearCorazones() {
+    for (let i = 0; i < 10; i++) {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerText = "❤️";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.top = "80%";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 3000);
+    }
+  }
+
+  function mostrarMensaje() {
+    const dia = calcularDia();
+
+    if (dia < 0) {
+      document.getElementById("mensaje").innerText = "Aún no es 7 de mayo 💌";
+      return;
+    }
+
+    if (dia >= mensajes.length) {
+      document.getElementById("mensaje").innerText = "Esto no termina aquí… te sigo eligiendo ❤️";
+      return;
+    }
+
+    const mensaje = document.getElementById("mensaje");
+    mensaje.style.opacity = 0;
+
+    setTimeout(() => {
+      mensaje.innerText = mensajes[dia];
+      mensaje.style.opacity = 1;
+    }, 300);
+
+    crearCorazones();
+  }
+</script>
+
+</body>
+</html>
